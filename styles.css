@@ -70,7 +70,7 @@ body {
 .door__bg {
   position: absolute;
   inset: 0;
-  background: url("https://media.shubhweds.in/images/invite-door.webp") center / cover no-repeat;
+  background: #2b1315 url("assets/images/invite-door.jpg") center / cover no-repeat;
 }
 
 .door__scrim {
@@ -534,7 +534,7 @@ body.is-revealed .reveal {
 .save-date__bg {
   position: absolute;
   inset: 0;
-  background: url("https://media.shubhweds.in/images/dance-night.webp") center / cover no-repeat;
+  background: #22140e url("assets/images/photo4.jpg") center 20% / cover no-repeat;
 }
 
 .save-date__scrim {
@@ -808,7 +808,7 @@ body.is-revealed .reveal {
 .venue__bg {
   position: absolute;
   inset: 0;
-  background: url("https://media.shubhweds.in/images/taj-palace.webp") center / cover no-repeat;
+  background: #f7f1e7 url("assets/images/photo5.jpg") center 20% / cover no-repeat;
   opacity: 0.42;
 }
 
