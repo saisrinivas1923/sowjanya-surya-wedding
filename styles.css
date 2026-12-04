@@ -61,6 +61,13 @@ body {
   transition: opacity 0.9s ease, transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
+@media (max-width: 767px) {
+  .door {
+    align-items: center;
+    padding-bottom: 0;
+  }
+}
+
 .door.is-opening {
   opacity: 0;
   transform: scale(1.06);
@@ -479,19 +486,49 @@ body {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   text-decoration: none;
-  color: var(--primary);
-  font-size: 0.95rem;
+  color: #b31224;
+  background: rgba(255, 240, 242, 0.92);
+  border: 2px solid #e11d48;
+  border-radius: 999px;
+  padding: 0.6rem 1.45rem 0.45rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
-  animation: scroll-hint 1.8s ease-in-out infinite;
+  letter-spacing: 0.2em;
+  box-shadow: 0 0 18px rgba(225, 29, 72, 0.35);
+  animation: scroll-hint 1.6s ease-in-out infinite, scroll-red-pulse 1.4s ease-in-out infinite;
+}
+
+.scroll-cue__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-blink-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff1e38;
+  box-shadow: 0 0 10px #ff1e38;
+  animation: red-dot-blink 0.9s ease-in-out infinite;
 }
 
 .scroll-cue svg {
   width: 22px;
   height: 22px;
-  stroke-width: 2.5;
+  stroke-width: 2.6;
+}
+
+@keyframes red-dot-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.75); }
+}
+
+@keyframes scroll-red-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(225, 29, 72, 0.25); }
+  50% { box-shadow: 0 0 24px rgba(225, 29, 72, 0.65); }
 }
 
 @keyframes scroll-hint {
@@ -524,11 +561,11 @@ body.is-revealed .reveal {
    ========================================= */
 .save-date {
   position: relative;
-  min-height: 92vh;
+  min-height: 98vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 4rem 1.5rem;
+  padding: 17rem 1.5rem 2.75rem;
   text-align: center;
   overflow: hidden;
 }
@@ -536,13 +573,13 @@ body.is-revealed .reveal {
 .save-date__bg {
   position: absolute;
   inset: 0;
-  background: #22140e url("assets/images/photo5.jpg") center 20% / cover no-repeat;
+  background: #22140e url("assets/images/photo5.jpg") center top / cover no-repeat;
 }
 
 .save-date__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(34, 20, 14, 0.58);
+  background: linear-gradient(to bottom, rgba(34, 20, 14, 0.12) 0%, rgba(34, 20, 14, 0.45) 45%, rgba(24, 12, 8, 0.78) 100%);
 }
 
 .save-date__inner {
@@ -735,7 +772,7 @@ body.is-revealed .reveal {
   border: 2px solid var(--gold);
   box-shadow: var(--shadow-2xl);
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   text-align: left;
 }
 
@@ -751,7 +788,7 @@ body.is-revealed .reveal {
 .fn-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(22, 6, 9, 0.92) 0%, rgba(22, 6, 9, 0.45) 50%, rgba(22, 6, 9, 0.12) 100%);
+  background: linear-gradient(to bottom, rgba(22, 6, 9, 0.9) 0%, rgba(22, 6, 9, 0.45) 48%, rgba(22, 6, 9, 0.12) 100%);
 }
 
 .fn-card__content {
