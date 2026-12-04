@@ -99,22 +99,27 @@ document.addEventListener("DOMContentLoaded", () => {
     fadeInMusic();
 
     if (introVideo) {
+      let videoStarted = false;
+      const markStarted = () => {
+        videoStarted = true;
+        introLoader.classList.add("is-hidden");
+      };
       const p = introVideo.play();
       if (p !== undefined) {
-        p.then(() => {
-          introLoader.classList.add("is-hidden");
-        }).catch(() => {
-          finishIntro();
-        });
+        p.then(markStarted).catch(() => finishIntro());
       }
-      introVideo.addEventListener("playing", () => introLoader.classList.add("is-hidden"));
+      introVideo.addEventListener("playing", markStarted);
       introVideo.addEventListener("timeupdate", () => {
+        if (introVideo.currentTime > 0.1) markStarted();
         if (introVideo.duration && introVideo.duration - introVideo.currentTime <= 0.28) {
           finishIntro();
         }
       });
       introVideo.addEventListener("ended", finishIntro);
       introVideo.addEventListener("error", finishIntro);
+      setTimeout(() => {
+        if (!videoStarted) finishIntro();
+      }, 3500);
       setTimeout(finishIntro, 18000);
     } else {
       finishIntro();
